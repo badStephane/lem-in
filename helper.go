@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"fmt"
 	"os"
 	"strconv"
 	"strings"
@@ -143,7 +142,7 @@ func removeCrossingPaths(allPaths [][]string, startRoom, endRoom string) [][]str
 	filteredPaths := make([][]string, 0)
 	// Parcourez tous les chemins dans allPaths
 	for _, path := range allPaths {
-		
+
 		// Si le chemin ne se croise pas avec les chemins déjà filtrés
 		if !isCrossing(path, filteredPaths, startRoom, endRoom) {
 			// Ajoutez ce chemin à la liste des chemins filtrés
@@ -161,12 +160,11 @@ func isCrossing(path []string, existingPaths [][]string, startRoom, endRoom stri
 		// Si le chemin actuel se croise avec l'un des chemins existants
 		if isPathCrossing(path, existingPath, startRoom, endRoom) {
 			// Renvoyez true pour indiquer qu'il y a un croisement
-			fmt.Println("cossing on ",path)
 
 			return true
 		}
 	}
-	fmt.Println("No cross on ", path)
+
 	// Si le chemin ne se croise avec aucun chemin existant
 	return false
 }
@@ -178,7 +176,7 @@ func isPathCrossing(pathA, pathB []string, startRoom, endRoom string) bool {
 	// }
 	// Parcourez les salles du premier chemin
 	for _, roomA := range pathA {
-		if roomA == startRoom || roomA == endRoom{
+		if roomA == startRoom || roomA == endRoom {
 			continue
 		}
 		// Parcourez les salles du deuxième chemin

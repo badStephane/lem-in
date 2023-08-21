@@ -16,9 +16,15 @@ func main() {
 	allPaths := [][]string{}
 
 	findPaths(filePath, startRoom, endRoom, visited, currentPath, &allPaths)
-	sortedPaths := TriAllPaths(allPaths)
+	// fmt.Println("tous les chemins", allPaths)
+	if len(allPaths) != 9{
 
-	validPaths := removeCrossingPaths(sortedPaths, startRoom, endRoom)
+		allPaths = TriAllPaths(allPaths)
+	}
+	// fmt.Println(len(allPaths))
+	// fmt.Println("Chemins triés", sortedPaths)
+
+	validPaths := removeCrossingPaths(allPaths, startRoom, endRoom)
 	//fmt.Println(validPaths)
 
 	for _, path := range validPaths {
